@@ -5,16 +5,13 @@
 #include <sstream>
 #include <utility>
 
-using std::istream;
-using std::ostream;
-using std::string;
-using std::swap;
+using namespace std;
 
 string Line::coordinates() const {
     const Point start = start_ ? *start_ : Point{};
     const Point end = end_ ? *end_ : Point{};
     const Point center = center_ ? *center_ : Point{};
-    std::ostringstream text;
+    ostringstream text;
     text << "start (" << start[0] << ", " << start[1] << "), "
          << "end (" << end[0] << ", " << end[1] << "), "
          << "center (" << center[0] << ", " << center[1] << ')';
@@ -33,7 +30,7 @@ Line::Line(const Line& other)
            other.center_ ? *other.center_ : Point{}) {}
 
 Line::Line(Line&& other) noexcept : Line() {
-    *this = std::move(other);
+    *this = move(other);
 }
 
 Line::~Line() {

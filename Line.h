@@ -4,7 +4,9 @@
 #include <iosfwd>
 #include <string>
 
-using Point = std::array<double, 2>;
+using namespace std;
+
+using Point = array<double, 2>;
 
 class Line {
     Point* start_ = nullptr;
@@ -12,7 +14,7 @@ class Line {
     Point* center_ = nullptr;
 
 protected:
-    std::string coordinates() const;
+    string coordinates() const;
 
 public:
     Line() = default;
@@ -22,7 +24,7 @@ public:
     virtual ~Line();
     Line& operator=(const Line& other);
     Line& operator=(Line&& other) noexcept;
-    virtual std::string ToString() const;
-    friend std::istream& operator>>(std::istream& input, Line& line);
-    friend std::ostream& operator<<(std::ostream& output, const Line& line);
+    virtual string ToString() const;
+    friend istream& operator>>(istream& input, Line& line);
+    friend ostream& operator<<(ostream& output, const Line& line);
 };

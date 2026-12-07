@@ -2,6 +2,8 @@
 
 #include "Line.h"
 
+using namespace std;
+
 class Arc : public Line {
     double* radius_ = nullptr;
     bool* clockwise_ = nullptr;
@@ -14,7 +16,7 @@ public:
     ~Arc() override;
     Arc& operator=(const Arc& other);
     Arc& operator=(Arc&& other) noexcept;
-    std::string ToString() const override;
-    friend std::istream& operator>>(std::istream& input, Arc& arc);
-    friend std::ostream& operator<<(std::ostream& output, const Arc& arc);
+    string ToString() const override;
+    friend istream& operator>>(istream& input, Arc& arc);
+    friend ostream& operator<<(ostream& output, const Arc& arc);
 };
