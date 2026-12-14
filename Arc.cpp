@@ -9,8 +9,8 @@ using namespace std;
 
 Arc::Arc() : Line(), radius_(nullptr), clockwise_(nullptr) {}
 
-Arc::Arc(Point start, Point end, Point center, double radius, bool clockwise) : Arc() {
-    Line::operator=(Line(start, end, center));
+Arc::Arc(Point start, Point end, double radius, bool clockwise) : Arc() {
+    Line::operator=(Line(start, end));
     radius_ = new double(radius < 0 ? 0 : radius);
     clockwise_ = new bool(clockwise);
 }

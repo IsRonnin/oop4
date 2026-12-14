@@ -22,7 +22,7 @@ protected:
 
 public:
     Line();
-    Line(Point start, Point end, Point center);
+    Line(Point start, Point end);
     Line(const Line& other);
     Line(Line&& other) noexcept;
     virtual ~Line();

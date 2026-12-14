@@ -13,7 +13,7 @@ class Arc : public Line {
 
 public:
     Arc();
-    Arc(Point start, Point end, Point center, double radius, bool clockwise);
+    Arc(Point start, Point end, double radius, bool clockwise);
     Arc(const Arc& other);
     Arc(Arc&& other) noexcept;
     ~Arc() override;
