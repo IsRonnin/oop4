@@ -13,11 +13,9 @@ class Line {
     Point* end_;
     Point* center_;
 
+protected:
     Point start() const;
     Point end() const;
-    Point center() const;
-
-protected:
     string coordinates() const;
 
 public:
@@ -30,6 +28,7 @@ public:
     Line& operator=(const Line& other);
     Line& operator=(Line&& other) noexcept;
 
+    virtual Point center() const;
     virtual string ToString() const;
 
     friend istream& operator>>(istream& input, Line& line);

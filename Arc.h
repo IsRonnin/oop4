@@ -21,6 +21,7 @@ public:
     Arc& operator=(const Arc& other);
     Arc& operator=(Arc&& other) noexcept;
 
+    Point center() const override;
     string ToString() const override;
 
     friend istream& operator>>(istream& input, Arc& arc);
